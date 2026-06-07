@@ -29,9 +29,10 @@ export const getAllNotes = async (req, res) => {
     ];
   }
 
-  const totalNotes = await Note.countDocuments(filter);
-
-  const notes = await Note.find(filter).skip(skip).limit(perPage);
+  const [notes, totalNotes] = await Promise.all([
+    Note.find(filter).skip(skip).limit(perPage),
+    Note.countDocuments(filter),
+  ]);
 
   res.json({
     page: Number(page),
