@@ -1,6 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import { errors } from 'celebrate';
 
 import { connectMongoDB } from './db/connectMongoDB.js';
 
@@ -28,6 +29,8 @@ const bootstrap = async () => {
   app.use(notesRoutes);
 
   app.use(notFoundHandler);
+
+  app.use(errors());
 
   app.use(errorHandler);
 
