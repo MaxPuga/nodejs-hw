@@ -2,10 +2,11 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import { errors } from 'celebrate';
+import cookieParser from 'cookie-parser';
+import notesRoutes from './routes/notesRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 import { connectMongoDB } from './db/connectMongoDB.js';
-
-import notesRoutes from './routes/notesRoutes.js';
 
 import { logger } from './middleware/logger.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
@@ -26,7 +27,11 @@ const bootstrap = async () => {
 
   app.use(express.json());
 
+  app.use(cookieParser());
+
   app.use(notesRoutes);
+
+  app.use(authRoutes);
 
   app.use(notFoundHandler);
 
