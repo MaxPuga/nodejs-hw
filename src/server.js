@@ -5,6 +5,7 @@ import { errors } from 'celebrate';
 import cookieParser from 'cookie-parser';
 import notesRoutes from './routes/notesRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 import { connectMongoDB } from './db/connectMongoDB.js';
 
@@ -32,6 +33,8 @@ const bootstrap = async () => {
   app.use(notesRoutes);
 
   app.use(authRoutes);
+
+  app.use(userRoutes);
 
   app.use(notFoundHandler);
 
